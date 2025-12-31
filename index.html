@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Araliya Sōra Group | The Visionary Collective</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CORE VARIABLES & RESET --- */
+        :root {
+            --navy-dark: #050e18;
+            --navy-light: #0B1828;
+            --gold-main: #C5A065;
+            --gold-glow: #ffd700;
+            --text-white: #f4f4f4;
+            --text-gray: #a0a0a0;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(197, 160, 101, 0.15);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--navy-dark);
+            color: var(--text-white);
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- 2. PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--navy-dark);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 1s ease-out;
+        }
+        .loader-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--gold-main);
+            letter-spacing: 5px;
+            animation: pulse 2s infinite;
+        }
+        .loader-bar {
+            width: 0;
+            height: 2px;
+            background: var(--gold-main);
+            margin-top: 20px;
+            transition: width 0.5s;
+        }
+
+        /* --- 3. NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.5s;
+        }
+        nav.sticky {
+            background: rgba(11, 24, 40, 0.95);
+            padding: 15px 5%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+        .nav-logo {
+            font-size: 1.5rem;
+            color: var(--gold-main);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--gold-main); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: var(--gold-main); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .hamburger { display: none; font-size: 1.5rem; color: var(--gold-main); cursor: pointer; }
+
+        /* --- 4. HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        #particles-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+        }
+        .hero-content {
+            z-index: 2;
+            padding: 0 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 1.5s;
+        }
+        .hero-subtitle {
+            color: var(--gold-main);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--gold-main), #fff, var(--gold-main));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-text {
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            color: var(--text-gray);
+        }
+        .btn-gold {
+            padding: 12px 35px;
+            border: 1px solid var(--gold-main);
+            color: var(--gold-main);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            display: inline-block;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-gold:hover {
+            background: var(--gold-main);
+            color: var(--navy-dark);
+            box-shadow: 0 0 20px rgba(197, 160, 101, 0.4);
+        }
+
+        /* --- 5. ABOUT SECTION --- */
+        section { padding: 100px 10%; position: relative; }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-white);
+            margin-bottom: 10px;
+        }
+        .section-header .line {
+            width: 60px; height: 3px; background: var(--gold-main); margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-text h3 { color: var(--gold-main); margin-bottom: 20px; font-size: 1.8rem; }
+        .about-text p { margin-bottom: 20px; color: var(--text-gray); }
+        .stats-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .stat-box h4 { font-size: 2.5rem; color: var(--text-white); }
+        .stat-box p { font-size: 0.8rem; color: var(--gold-main); text-transform: uppercase; }
+
+        /* --- 6. OUR GALAXY (New Attractive Animations) --- */
+        .subsidiaries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            perspective: 1000px;
+        }
+
+        /* The Card Container */
+        .galaxy-card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.2) 100%);
+            border: 1px solid var(--glass-border);
+            padding: 3px; /* Space for the border animation */
+            border-radius: 12px;
+            text-decoration: none;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            opacity: 0; /* Hidden initially for scroll reveal */
+            transform: translateY(50px);
+            /* Floating Animation */
+            animation: float 6s ease-in-out infinite; 
+        }
+
+        /* Different float delays so they don't move in sync */
+        .galaxy-card:nth-child(1) { animation-delay: 0s; }
+        .galaxy-card:nth-child(2) { animation-delay: 1s; }
+        .galaxy-card:nth-child(3) { animation-delay: 2s; }
+        .galaxy-card:nth-child(4) { animation-delay: 3s; }
+        .galaxy-card:nth-child(5) { animation-delay: 4s; }
+
+        /* The Inner Content */
+        .card-inner {
+            background: var(--navy-dark);
+            height: 100%;
+            border-radius: 10px;
+            padding: 40px 30px;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.4s ease;
+        }
+
+        /* The Animated Border Effect */
+        .galaxy-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, var(--gold-main));
+            transform-origin: center;
+            animation: rotateBorder 4s linear infinite;
+            opacity: 0; /* Hidden by default */
+            transition: opacity 0.4s ease;
+        }
+
+        /* Hover Effects */
+        .galaxy-card:hover::before {
+            opacity: 1;
+        }
+
+        .galaxy-card:hover .card-inner {
+            background: rgba(11, 24, 40, 0.9); /* Slightly lighter */
+        }
+
+        .galaxy-card:hover .card-icon {
+            transform: scale(1.2);
+            color: var(--gold-glow);
+            text-shadow: 0 0 15px rgba(197, 160, 101, 0.6);
+        }
+
+        .galaxy-card:hover .card-arrow {
+            transform: translateX(10px);
+            opacity: 1;
+        }
+
+        /* Icon Styling */
+        .card-icon {
+            font-size: 3rem;
+            color: var(--gold-main);
+            margin-bottom: 25px;
+            transition: all 0.5s ease;
+        }
+
+        .card-title { 
+            color: var(--text-white); 
+            margin-bottom: 15px; 
+            font-size: 1.5rem; 
+            font-family: 'Cinzel', serif;
+        }
+
+        .card-desc { 
+            color: var(--text-gray); 
+            font-size: 0.95rem; 
+            margin-bottom: 30px; 
+            line-height: 1.6;
+        }
+
+        .card-arrow {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            color: var(--gold-main);
+            font-size: 1.2rem;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        /* --- 7. VISION PARALLAX --- */
+        .vision-container {
+            text-align: center;
+            background: linear-gradient(rgba(5, 14, 24, 0.9), rgba(5, 14, 24, 0.9)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            padding: 120px 10%;
+        }
+        .vision-text { max-width: 800px; margin: 0 auto; }
+        
+        /* --- 8. NEWS --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .news-item {
+            background: var(--navy-light);
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+        .news-item:hover { border-bottom: 2px solid var(--gold-main); transform: translateY(-5px); }
+        .news-img {
+            width: 100%; height: 200px; background: #222; object-fit: cover;
+        }
+        .news-content { padding: 20px; }
+        .news-date { color: var(--gold-main); font-size: 0.8rem; }
+        .news-title { font-size: 1.1rem; margin: 10px 0; color: #fff; }
+
+        /* --- 9. CONTACT --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .form-group { margin-bottom: 20px; position: relative; }
+        .form-input {
+            width: 100%; padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid transparent;
+            color: #fff; outline: none;
+            transition: 0.3s;
+        }
+        .form-input:focus { border-color: var(--gold-main); background: rgba(255,255,255,0.1); }
+        
+        footer {
+            background: #02060b;
+            padding: 50px 10%;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+        .footer-logo { font-family: 'Cinzel'; color: var(--gold-main); font-size: 1.5rem; margin-bottom: 20px; display: block; }
+        .socials a { color: #fff; margin: 0 10px; font-size: 1.2rem; transition: 0.3s; }
+        .socials a:hover { color: var(--gold-main); }
+        .copyright { color: #555; font-size: 0.8rem; margin-top: 20px; }
+
+        /* --- ANIMATION KEYFRAMES --- */
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes rotateBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Reveal Class for Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered entrance for Galaxy Cards */
+        .galaxy-card.visible {
+            opacity: 1;
+            /* We reset transform to rely on float animation, but keep the initial entrance */
+            animation: slideIn 0.8s ease-out forwards, float 6s ease-in-out infinite; 
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .about-grid, .contact-container, .news-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-logo">ARALIYA SŌRA</div>
+        <div class="loader-bar" id="loader-bar"></div>
+    </div>
+
+    <nav id="navbar">
+        <div class="nav-logo">ARALIYA SŌRA</div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#subsidiaries">Companies</a>
+            <a href="#vision">Vision</a>
+            <a href="#news">News</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <i class="fas fa-bars hamburger"></i>
+    </nav>
+
+    <header id="hero">
+        <canvas id="particles-canvas"></canvas>
+        <div class="hero-content">
+            <p class="hero-subtitle" id="greeting">Welcome to the Future</p>
+            <h1 class="hero-title">Architects of<br>Tomorrow's World</h1>
+            <p class="hero-text">A multi-disciplinary conglomerate unifying Education, Construction, Technology, and Design under one visionary standard.</p>
+            <a href="#subsidiaries" class="btn-gold">Explore Our Universe</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="section-header reveal">
+            <h2>The Mother Company</h2>
+            <div class="line"></div>
+        </div>
+        <div class="about-grid reveal">
+            <div class="about-img">
+                <img src="araliya sora`.png" style="width: 100%; max-width: 400px; filter: drop-shadow(0 0 20px rgba(197,160,101,0.2));" alt="Identity">
+            </div>
+            <div class="about-text">
+                <h3>Built on Foundations of Excellence</h3>
+                <p>Araliya Sōra is not just a holding company; it is the central nervous system for five specialized industries. From nurturing young minds in our Academy to building skylines with Design & Build, we ensure a standard of luxury and precision across all verticals.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <h4 data-target="5">0</h4>
+                        <p>Subsidiaries</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4 data-target="2025">0</h4>
+                        <p>Established</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4 data-target="100">0</h4>
+                        <p>% Dedication</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="subsidiaries">
+        <div class="section-header reveal">
+            <h2>Our Galaxy</h2>
+            <div class="line"></div>
+        </div>
+        <div class="subsidiaries-grid">
+            
+            <a href="https://codejedix.github.io/Araliya-S-ra-Academy/" target="_blank" class="galaxy-card">
+                <div class="card-inner">
+                    <i class="fas fa-graduation-cap card-icon"></i>
+                    <h3 class="card-title">Academy</h3>
+                    <p class="card-desc">Fostering intellect and skill for the next generation of leaders through world-class education.</p>
+                    <i class="fas fa-arrow-right card-arrow"></i>
+                </div>
+            </a>
+
+            <a href="https://codejedix.github.io/Araliya-S-ra-Creative-Studio/" target="_blank" class="galaxy-card">
+                <div class="card-inner">
+                    <i class="fas fa-palette card-icon"></i>
+                    <h3 class="card-title">Creative Studio</h3>
+                    <p class="card-desc">Where imagination meets digital reality. Branding, visual storytelling, and artistry.</p>
+                    <i class="fas fa-arrow-right card-arrow"></i>
+                </div>
+            </a>
+
+            <a href="https://araliya-s-ra-design-build.vercel.app/" target="_blank" class="galaxy-card">
+                <div class="card-inner">
+                    <i class="fas fa-drafting-compass card-icon"></i>
+                    <h3 class="card-title">Design & Build</h3>
+                    <p class="card-desc">Engineering robust structures with aesthetic mastery and sustainable architecture.</p>
+                    <i class="fas fa-arrow-right card-arrow"></i>
+                </div>
+            </a>
+
+            <a href="https://upzide.vercel.app/" target="_blank" class="galaxy-card">
+                <div class="card-inner">
+                    <i class="fas fa-rocket card-icon"></i>
+                    <h3 class="card-title">UPZIDE</h3>
+                    <p class="card-desc">Pushing boundaries in technology and lifestyle solutions for the modern era.</p>
+                    <i class="fas fa-arrow-right card-arrow"></i>
+                </div>
+            </a>
+
+            <a href="https://golden-key-properties.vercel.app/" target="_blank" class="galaxy-card">
+                <div class="card-inner">
+                    <i class="fas fa-city card-icon"></i>
+                    <h3 class="card-title">Property</h3>
+                    <p class="card-desc">Elite real estate and property management services for high-value investments.</p>
+                    <i class="fas fa-arrow-right card-arrow"></i>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <section id="vision" class="vision-container">
+        <div class="vision-text reveal">
+            <h2>The Golden Standard</h2>
+            <p style="font-size: 1.2rem; color: #ddd; margin-top: 20px;">"We believe that true innovation lies at the intersection of discipline and creativity. Araliya Sōra is the bridge between the dream and the execution."</p>
+        </div>
+    </section>
+
+    <section id="news">
+        <div class="section-header reveal">
+            <h2>Latest Intelligence</h2>
+            <div class="line"></div>
+        </div>
+        <div class="news-grid reveal">
+            <div class="news-item">
+                <div class="news-img" style="background: url('https://images.unsplash.com/photo-1504384308090-c54be3855833?auto=format&fit=crop&q=80') center/cover;"></div>
+                <div class="news-content">
+                    <span class="news-date">DEC 31, 2025</span>
+                    <h3 class="news-title">Araliya Sōra Launches New HQ</h3>
+                    <p style="font-size: 0.8rem; color:#888;">Establishing a physical presence in the heart of Colombo.</p>
+                </div>
+            </div>
+            <div class="news-item">
+                <div class="news-img" style="background: url('https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80') center/cover;"></div>
+                <div class="news-content">
+                    <span class="news-date">DEC 28, 2025</span>
+                    <h3 class="news-title">Design & Build Wins Award</h3>
+                    <p style="font-size: 0.8rem; color:#888;">Recognized for sustainable architectural practices.</p>
+                </div>
+            </div>
+            <div class="news-item">
+                <div class="news-img" style="background: url('https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&q=80') center/cover;"></div>
+                <div class="news-content">
+                    <span class="news-date">DEC 20, 2025</span>
+                    <h3 class="news-title">Tech Partnership Announced</h3>
+                    <p style="font-size: 0.8rem; color:#888;">UPZIDE joins forces with global AI leaders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header reveal">
+            <h2>Initiate Contact</h2>
+            <div class="line"></div>
+        </div>
+        <div class="contact-container reveal">
+            <div class="contact-info">
+                <h3 style="color:white; margin-bottom:20px;">Headquarters</h3>
+                <p style="color:#aaa; margin-bottom:10px;"><i class="fas fa-map-marker-alt" style="color:var(--gold-main); width:20px;"></i> Colombo, Sri Lanka</p>
+                <p style="color:#aaa; margin-bottom:10px;"><i class="fas fa-envelope" style="color:var(--gold-main); width:20px;"></i> info@araliyasora.com</p>
+                <p style="color:#aaa; margin-bottom:10px;"><i class="fas fa-phone" style="color:var(--gold-main); width:20px;"></i> +94 7X XXX XXXX</p>
+            </div>
+            <div class="contact-form">
+                <form id="mainForm">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-input" rows="5" placeholder="Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-gold" style="background:transparent; width:100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span class="footer-logo">ARALIYA SŌRA</span>
+        <div class="socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2025 Araliya Sōra Group. Designed by CodeJedix.</p>
+    </footer>
+
+    <script>
+        // 1. PRELOADER
+        window.addEventListener('load', () => {
+            const loaderBar = document.getElementById('loader-bar');
+            const preloader = document.getElementById('preloader');
+            
+            loaderBar.style.width = '100px';
+            
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                    setGreeting();
+                }, 1000);
+            }, 1500);
+        });
+
+        // 2. GREETING
+        function setGreeting() {
+            const hour = new Date().getHours();
+            const greetingEl = document.getElementById('greeting');
+            if(hour < 12) greetingEl.innerText = "Good Morning, Visionary";
+            else if(hour < 18) greetingEl.innerText = "Good Afternoon, Visionary";
+            else greetingEl.innerText = "Good Evening, Visionary";
+        }
+
+        // 3. STICKY NAVBAR
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) nav.classList.add('sticky');
+            else nav.classList.remove('sticky');
+        });
+
+        // 4. PARTICLES
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = (Math.random() * 1) - 0.5;
+                this.speedY = (Math.random() * 1) - 0.5;
+                this.color = '#C5A065';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < 50; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+                for (let j = i; j < particlesArray.length; j++) {
+                    const dx = particlesArray[i].x - particlesArray[j].x;
+                    const dy = particlesArray[i].y - particlesArray[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = 'rgba(197, 160, 101, 0.1)';
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+                        ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        initParticles();
+        animateParticles();
+
+        // 5. SCROLL REVEAL (Standard Sections)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+            
+            revealElements.forEach(reveal => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if(elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+
+        // 6. GALAXY CARDS REVEAL (Staggered)
+        const galaxyCards = document.querySelectorAll('.galaxy-card');
+        const galaxySection = document.getElementById('subsidiaries');
+
+        const checkGalaxy = () => {
+            const triggerBottom = window.innerHeight / 5 * 4;
+            const galaxyTop = galaxySection.getBoundingClientRect().top;
+
+            if(galaxyTop < triggerBottom) {
+                galaxyCards.forEach((card, idx) => {
+                    // Add slight delay based on index for staggered effect
+                    setTimeout(() => {
+                        card.classList.add('visible');
+                    }, idx * 200);
+                });
+            }
+        }
+        window.addEventListener('scroll', checkGalaxy);
+
+
+        // 7. COUNTERS
+        const stats = document.querySelectorAll('.stat-box h4');
+        let hasCounted = false;
+
+        window.addEventListener('scroll', () => {
+            const section = document.querySelector('#about');
+            const sectionPos = section.getBoundingClientRect().top;
+            const screenPos = window.innerHeight / 1.3;
+
+            if(sectionPos < screenPos && !hasCounted) {
+                stats.forEach(stat => {
+                    const target = +stat.getAttribute('data-target');
+                    const inc = target / 100;
+                    
+                    const updateCount = () => {
+                        const count = +stat.innerText;
+                        if(count < target) {
+                            stat.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            stat.innerText = target;
+                        }
+                    }
+                    updateCount();
+                });
+                hasCounted = true;
+            }
+        });
+
+        // 8. FORM SUBMIT SIMULATION
+        document.getElementById('mainForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = 'Sending...';
+            setTimeout(() => {
+                btn.innerText = 'Message Sent!';
+                btn.style.borderColor = '#4BB543'; 
+                btn.style.color = '#4BB543';
+                e.target.reset();
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.borderColor = '#C5A065';
+                    btn.style.color = '#C5A065';
+                }, 3000);
+            }, 1500);
+        });
+
+        // Resize Canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+    </script>
+</body>
+</html>
